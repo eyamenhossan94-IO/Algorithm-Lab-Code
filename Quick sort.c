@@ -72,8 +72,12 @@ int main()
     }
 
     // ----- take the numbers from the user -----
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
+    printf("Enter number of elements (0-%d): ", MAX);
+    if (scanf("%d", &n) != 1 || n < 0 || n > MAX)
+    {
+        printf("Invalid element count.\n");
+        return 1;
+    }
 
     printf("Enter %d elements:\n", n);
 

@@ -18,8 +18,12 @@ int main()
     int low, high, mid;
 
     // ----- take the numbers from the user -----
-    printf("Enter number of elements: ");
-    scanf("%d", &n);
+    printf("Enter number of elements (1-%d): ", MAX);
+    if (scanf("%d", &n) != 1 || n < 1 || n > MAX)
+    {
+        printf("Invalid element count.\n");
+        return 1;
+    }
 
     printf("Enter %d elements:\n", n);
 
@@ -50,7 +54,7 @@ int main()
 
     while (low <= high)
     {
-        mid = (low + high) / 2;
+        mid = low + (high - low) / 2;
 
         if (arr[mid] == key)
         {
