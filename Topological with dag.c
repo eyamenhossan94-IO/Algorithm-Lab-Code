@@ -48,18 +48,30 @@ int main()
     int i, a, b;
 
     // ----- take the graph from the user -----
-    printf("Enter number of vertices (1-99): ");
-    scanf("%d", &n);
+    printf("Enter number of vertices (1-%d): ", MAX - 1);
+    if (scanf("%d", &n) != 1 || n < 1 || n >= MAX)
+    {
+        printf("Invalid vertex count.\n");
+        return 1;
+    }
 
     printf("Enter number of edges: ");
-    scanf("%d", &m);
+    if (scanf("%d", &m) != 1 || m < 0)
+    {
+        printf("Invalid edge count.\n");
+        return 1;
+    }
 
     printf("Enter the edges as: from to (vertex numbers 1 to %d)\n", n);
 
     for (i = 1; i <= m; i++)
     {
         printf("Edge %d: ", i);
-        scanf("%d %d", &a, &b);
+        if (scanf("%d %d", &a, &b) != 2 || a < 1 || a > n || b < 1 || b > n)
+        {
+            printf("Invalid edge endpoints.\n");
+            return 1;
+        }
         adj[a][b] = 1;
     }
 

@@ -72,21 +72,37 @@ int main()
     int type, start, dest;
 
     printf("1. Directed Graph\n2. Undirected Graph\nChoose: ");
-    scanf("%d", &type);
+    if (scanf("%d", &type) != 1 || (type != 1 && type != 2))
+    {
+        printf("Invalid graph type.\n");
+        return 1;
+    }
 
     // ----- take the graph from the user -----
-    printf("Enter number of vertices (1-99): ");
-    scanf("%d", &n);
+    printf("Enter number of vertices (1-%d): ", MAX - 1);
+    if (scanf("%d", &n) != 1 || n < 1 || n >= MAX)
+    {
+        printf("Invalid vertex count.\n");
+        return 1;
+    }
 
     printf("Enter number of edges: ");
-    scanf("%d", &m);
+    if (scanf("%d", &m) != 1 || m < 0)
+    {
+        printf("Invalid edge count.\n");
+        return 1;
+    }
 
     printf("Enter the edges (vertex numbers 1 to %d):\n", n);
 
     for (i = 1; i <= m; i++)
     {
         printf("Edge %d: ", i);
-        scanf("%d %d", &a, &b);
+        if (scanf("%d %d", &a, &b) != 2 || a < 1 || a > n || b < 1 || b > n)
+        {
+            printf("Invalid edge endpoints.\n");
+            return 1;
+        }
 
         adj[a][b] = 1;
 
@@ -106,8 +122,12 @@ int main()
     }
 
     // ----- DFS traversal -----
-    printf("\nEnter starting vertex: ");
-    scanf("%d", &start);
+    printf("\nEnter starting vertex (1-%d): ", n);
+    if (scanf("%d", &start) != 1 || start < 1 || start > n)
+    {
+        printf("Invalid starting vertex.\n");
+        return 1;
+    }
 
     printf("\nDFS Traversal: ");
     dfs(start);
@@ -115,9 +135,17 @@ int main()
 
     // ----- DFS path -----
     printf("\nFor path -> enter starting vertex: ");
-    scanf("%d", &start);
+    if (scanf("%d", &start) != 1 || start < 1 || start > n)
+    {
+        printf("Invalid starting vertex.\n");
+        return 1;
+    }
     printf("Enter destination vertex: ");
-    scanf("%d", &dest);
+    if (scanf("%d", &dest) != 1 || dest < 1 || dest > n)
+    {
+        printf("Invalid destination vertex.\n");
+        return 1;
+    }
 
     // reset before the second search
     for (i = 1; i <= n; i++)
